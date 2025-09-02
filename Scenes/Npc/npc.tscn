@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bfidrsefiindl"]
+
+[ext_resource type="Texture2D" uid="uid://da7dtpcxc5ryp" path="res://assets/images/soldier1_gun.png" id="1_hpw7y"]
+[ext_resource type="Script" uid="uid://dfg8gx42nconc" path="res://Scenes/Npc/npc.gd" id="1_r2kpr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hpw7y"]
+radius = 15.5262
+height = 38.0
+
+[node name="Npc" type="CharacterBody2D"]
+script = ExtResource("1_r2kpr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_hpw7y")
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = -62.0
+offset_top = -56.0
+offset_right = 47.0
+offset_bottom = -33.0
+text = "hes here gang"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-9, 1)
+scale = Vector2(0.772885, 1.24126)
+shape = SubResource("CapsuleShape2D_hpw7y")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+debug_enabled = true
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
